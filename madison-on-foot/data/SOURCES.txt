@@ -1,0 +1,33 @@
+Bascom Hill campus walk — geographic data
+
+Map data © OpenStreetMap contributors.
+https://www.openstreetmap.org/copyright
+Database license: Open Data Commons Open Database License 1.0
+https://opendatacommons.org/licenses/odbl/1-0/
+
+The redistributed geographic features are in osm-features.geojson.gz, a gzipped WGS84 GeoJSON FeatureCollection with building polygons, pedestrian paths, streets, planting and paving polygons, trees, fixtures, and the recommended walk. Where missing, building heights and path widths are estimates for display. The map snapshot was retrieved on 2026-12-05 from:
+https://api.openstreetmap.org/api/0.6/map.json?bbox=-89.4084,43.0719,-89.3974,43.0784
+
+Bare-earth terrain: US Geological Survey, 3D Elevation Program, public domain. USGS 1 Meter 16 x30y478 WI_4CountyStatewide_2017_A17, LiDAR collection WI_DaneCo_2017. The original raster is 1 m, NAD83 UTM Zone 16N. Heights are in metres (NAVD88). The browser walk uses a 2.5 m grid sampled from the source raster. Pavement is split against its actual triangulated ground planes, and the camera uses the same elevation surface. A 5 m overview grid is retained in campus.js. Low plants, landscaping and later construction can differ from survey conditions.
+https://www.sciencebase.gov/catalog/item/65fe62dfd34e64ff1548dad5
+https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/WI_4CountyStatewide_2017_A17/TIFF/USGS_1M_16_x30y478_WI_4CountyStatewide_2017_A17.tif
+
+Coordinates in campus.js are local metres, x east and z south, relative to WGS84 longitude -89.404, latitude 43.075. Terrain values are metres above the local datum of 250 m NAVD88. The walking route follows connected OpenStreetMap ways in the 2026 snapshot. The map is a recreational reconstruction.
+
+Roof heights of 40 long-standing named buildings use building-class returns from USGS 3DEP Dane County 2017 outdoor aerial LiDAR. Available height summaries use the interior of each corresponding OSM footprint, accounting for courtyard holes, and the median surveyed perimeter terrain as a local reference. The public point cloud has lower and higher roof sections and rooftop equipment. Hand-modeled façade details remain approximations. Buildings without a verified matching historical footprint keep OSM or estimated heights.
+https://www.fisheries.noaa.gov/inport/item/71690
+https://s3-us-west-2.amazonaws.com/usgs-lidar-public/WI_DaneCo_2017/ept.json
+
+The 2017 point cloud also supplies approximate canopy heights for 420 of 632 mapped trees. Each estimate uses the 90th percentile of at least two high-vegetation returns within four metres of the mapped trunk, relative to local bare earth. Nearby and overlapping crowns, tree growth, and removals between dates can affect this approximation.
+
+Planting positions and individual trunk / shrub tags: © OpenStreetMap contributors (ODbL 1.0). The demo includes 619 of 632 tree points. Rendered trunks are checked against roads, footways, stairs and building footprints. 62 conflicted mapped points were adjusted by at most four metres to nearby open verges; 13 unsuitable or duplicate locations were omitted. 48 mapped street or courtyard trees have explicit tree wells. Crown forms are approximations. The recorded oak, apple and yew influence corresponding model forms; most trees have no mapped species. Explicitly tagged building exterior doors and their adjoining pedestrian path links are in entrances.js. Planting coordinates, adjustments, and visual tree types are downloadable as data/planting.js.
+
+Foliage sprays were composed from photographed leaves and twigs, with original branch models and varied crown shapes/colours. Tree bark photographs from Poly Haven. All the following source assets are CC0:
+https://polyhaven.com/a/island_tree_02
+https://polyhaven.com/a/fir_tree_01
+https://polyhaven.com/a/bark_brown_02
+https://polyhaven.com/a/bark_willow
+https://polyhaven.com/a/bark_platanus
+https://polyhaven.com/license
+
+The pedestrian network, plaza boundaries, traffic marking types, mapped stair counts and handrail tags are derived from the OSM snapshot. Stair treads use the mapped count where present, and estimates otherwise. The top and bottom landings meet the ground model. Pavement, junction cuts and stair geometry are in data/surfaces.js.
