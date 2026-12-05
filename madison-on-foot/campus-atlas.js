@@ -93,6 +93,50 @@ window.createCampusAtlas=function(detail,main){
     }
     return Math.sqrt(best);
   }
+  // A directory row can name a complex or an alternate address. The footprint
+  // is the visit unit. Keep the old featured IDs so saved stamps still work.
+  const recordsByBuilding=new Map();
+  for(const record of main.directory){
+    for(const id of record.buildingIds||[]){
+      if(!byId.has(id))continue;
+      if(!recordsByBuilding.has(id))recordsByBuilding.set(id,[]);
+      recordsByBuilding.get(id).push(record);
+    }
+  }
+  const featuredByBuilding=new Map(landmarks.map(place=>[place.buildingId,place]));
+  const journal=[];
+  const visitIdByBuilding=new Map();
+  for(const [id,records] of recordsByBuilding){
+    const building=byId.get(id),featured=featuredByBuilding.get(id);
+    const individual=records.filter(record=>record.buildingIds.length===1);
+    const group=records[0];
+    const names=new Set(individual.map(record=>record.name));
+    if(building.name)names.add(building.name);
+    const matchesOutline=individual.find(record=>record.name===building.name);
+    let name=featured?.name||matchesOutline?.name||individual[0]?.name||building.name||group.name;
+    if(!individual.length&&(name===group.name||!building.name)){
+      name+=' · '+(group.buildingIds.indexOf(id)+1)+'/'+group.buildingIds.length;
+    }
+    names.delete(name);
+    const xs=building.ring.map(point=>point[0]),zs=building.ring.map(point=>point[1]);
+    const reach=12;
+    const entry={id:featured?.id||id,name,aliases:[...names],featured,buildingId:id,
+      bounds:[Math.min(...xs)-reach,Math.min(...zs)-reach,Math.max(...xs)+reach,Math.max(...zs)+reach],
+      walls:[building.ring,...(building.holes||[])],reach};
+    journal.push(entry);
+    visitIdByBuilding.set(id,entry.id);
+  }
+  journal.sort((a,b)=>a.name.localeCompare(b.name));
+  function nearbyVisits(x,z,visited){
+    return journal.filter(entry=>{
+      if(visited.has(entry.id))return false;
+      const mark=entry.featured;
+      if(mark&&Math.hypot(x-mark.point[0],z-mark.point[1])<=mark.radius)return true;
+      const [west,north,east,south]=entry.bounds;
+      return x>=west&&x<=east&&z>=north&&z<=south&&
+        entry.walls.some(ring=>distanceToWall(x,z,ring)<=entry.reach);
+    });
+  }
   function entry(place,blocked){
     if(place.view&&!blocked(...place.view[0]))return place.view[0];
     if(place.point&&!blocked(...place.point))return place.point;
@@ -110,5 +154,5 @@ window.createCampusAtlas=function(detail,main){
     return point;
   }
   return {...detail,bounds:campusBounds,buildings,paths,areas:main.areas,landmarks,destinations,
-    pins:[...pins.values()],boundary:main.campusBoundary,entry};
+    pins:[...pins.values()],boundary:main.campusBoundary,entry,journal,visitIdByBuilding,nearbyVisits};
 };

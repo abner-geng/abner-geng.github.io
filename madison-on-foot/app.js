@@ -17,7 +17,7 @@
     const world=window.createWalkWorld(detail,main),data=window.createCampusAtlas(detail,main);
     const {camera,heightAt,blocked}=world;
     const canvas=$('world'), panel=$('panel'), body=$('panel-body');
-    const visited=new Set((Array.isArray(prefs.visited)?prefs.visited:[]).filter(id=>data.landmarks.some(l=>l.id===id)));
+    const visited=new Set((Array.isArray(prefs.visited)?prefs.visited:[]).filter(id=>data.journal.some(l=>l.id===id)));
     let labels=prefs.labels===true;
     function save(){try{localStorage.setItem(key,JSON.stringify({visited:[...visited],labels}));}catch{/* Private sessions still track visits in memory. */}}
     const player={x:0,z:0,heading:0,pitch:0};
@@ -101,12 +101,11 @@
     function updateVisits(){
       if(flying||falling||onRoof)return;
       const arrivals=[];
-      for(const l of data.landmarks){
-        if(visited.has(l.id)||Math.hypot(player.x-l.point[0],player.z-l.point[1])>l.radius)continue;
+      for(const l of data.nearbyVisits(player.x,player.z,visited)){
         visited.add(l.id);arrivals.push(l.name);
       }
       if(arrivals.length){save();notify(labels?'发现地标 · '+arrivals.join('、'):'发现新地标，已记入手记');}
-      $('count').textContent=visited.size+'/'+data.landmarks.length;
+      $('count').textContent=visited.size+'/'+data.journal.length;
     }
     function controlsHTML(){
       return '<p class="sub">电脑用 WASD 或上下键步行，左右键转向，拖动画面环顾。双击空格切换飞行，飞行时按住空格上升、Ctrl 下降，松开悬停。按住 Shift 可加速。手机用左下摇杆移动，右侧拖动环顾。雷达上方是面朝的方向；按 M 或点雷达可以查看校园地图。</p>';
@@ -118,15 +117,28 @@
       $('panel-title').textContent={map:'校园地图',journal:'地标手记',settings:'漫游设置'}[type];
       body.replaceChildren();
       if(type==='journal'){
-        const p=document.createElement('p');p.className='sub';p.textContent='已到访 '+visited.size+' / '+data.landmarks.length+' 个地标。走近建筑即可收录，记录保存在此浏览器。';body.append(p);
+        const featuredCount=data.journal.filter(place=>place.featured&&visited.has(place.id)).length;
+        const filter=document.createElement('select');
+        filter.setAttribute('aria-label','手记范围');
+        filter.className='small-btn';
+        filter.add(new Option('全部建筑 · '+visited.size+' / '+data.journal.length,'all'));
+        filter.add(new Option('精选地标 · '+featuredCount+' / '+data.landmarks.length,'featured'));
+        const p=document.createElement('p');p.className='sub';p.textContent='步行至楼旁即可收录，到访记录保存在此浏览器。';
         const ul=document.createElement('ul');ul.className='journal-list';
-        for(const l of data.landmarks){
-          const seen=visited.has(l.id),li=document.createElement('li');li.className=seen?'seen':'';
-          li.innerHTML='<span class="stamp">'+svg(seen?'arch':'pin')+'</span><div><h3></h3><small></small></div><span class="badge"></span>';
-          li.querySelector('h3').textContent=seen||labels?l.name:'待发现的地标';
-          li.querySelector('small').textContent=seen?(descriptions[l.name]||l.category||'已记录在本次校园步行中'):'在校园中探索';
-          li.querySelector('.badge').textContent=seen?'已到访':'未到访';ul.append(li);
-        }body.append(ul);
+        function drawEntries(){
+          ul.replaceChildren();
+          const places=data.journal.filter(place=>filter.value==='all'||place.featured);
+          places.sort((a,b)=>Number(visited.has(b.id))-Number(visited.has(a.id)));
+          for(const l of places){
+            const seen=visited.has(l.id),li=document.createElement('li');li.className=seen?'seen':'';
+            li.innerHTML='<span class="stamp">'+svg(seen?'arch':'pin')+'</span><div><h3></h3><small></small></div><span class="badge"></span>';
+            li.querySelector('h3').textContent=seen||labels?l.name:'待发现的建筑';
+            li.querySelector('small').textContent=seen||labels
+              ?(l.aliases.join(' · ')||descriptions[l.name]||(l.featured?'精选地标':'校园建筑')):'在校园中探索';
+            li.querySelector('.badge').textContent=seen?'已到访':'未到访';ul.append(li);
+          }
+        }
+        filter.onchange=drawEntries;body.append(p,filter,ul);drawEntries();
       } else if(type==='settings'){
         body.innerHTML=controlsHTML()+'<div class="setting">飞行<button class="small-btn" id="flight-switch">'+(flying?'返回地面':'开始飞行')+'</button></div><label class="setting">显示地标名称<input id="label-toggle" type="checkbox"></label><div class="setting">步行位置<button class="small-btn" id="restart">回到起点</button></div><p class="credit">地图 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者 · ODbL</a>。地形来自 USGS 3DEP，航拍参考来自 USDA NAIP / Wisconsin DNR。校园建筑为据实景创作的近似模型。<br><a href="sources.html" target="_blank" rel="noopener">数据来源与署名</a></p>';
         if(window.walkCreditsURL)body.querySelector('a[href="sources.html"]').href=window.walkCreditsURL;

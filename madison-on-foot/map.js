@@ -112,7 +112,7 @@
       g.save();g.scale(scale,scale);g.translate(-player.x,-player.z);drawRoute(g,scale);g.restore();
       for(const {place,point} of pinPoints){
         const x=(point[0]-player.x)*scale,y=(point[1]-player.z)*scale;
-        if(x*x+y*y<inside*inside)marker(g,x,y,2.7,found.has(place.id));
+        if(x*x+y*y<inside*inside)marker(g,x,y,2.7,found.has(data.visitIdByBuilding.get(place.buildingId)));
       }
       g.restore();
       const cone=g.createRadialGradient(0,0,1,0,0,inside*.86);cone.addColorStop(0,'#1b69575c');cone.addColorStop(1,'#387c5700');
@@ -156,7 +156,7 @@
       for(const {place,point} of pinPoints){
         if(selected&&(selected===place||selected.buildingId&&selected.buildingId===place.buildingId))continue;
         const x=px(point[0]),y=pz(point[1]);if(x<0||x>w||y<0||y>h)continue;
-        marker(g,x,y,3.2,found.has(place.id));if(labels)label(place.name,x,y);
+        marker(g,x,y,3.2,found.has(data.visitIdByBuilding.get(place.buildingId)));if(labels)label(place.name,x,y);
       }
       if(selected){
         const point=selected.lookAt||selected.point,x=px(point[0]),y=pz(point[1]);
