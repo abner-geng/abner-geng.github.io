@@ -50,6 +50,7 @@ window.createCampusAtlas=function(detail,main){
   const destinations=[...places.values()].sort((a,b)=>a.name.localeCompare(b.name));
   // Preserve the discovery pin while opening a building from its public approach.
   const views={
+    r2075103:[[283.51,85.62],[302.1,96.2],.25],
     w1391651477:[[-151,185],[-192,213],.18],
     w39201159:[[-112,181],[-115,153],.23],
     w38953056:[[-637.55,-102.58],[-624.8,-102.2],.23],

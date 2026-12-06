@@ -105,7 +105,83 @@
       // northeast stair landing is at 15.18 m in local DEM coordinates.
       const f=frame(322.83,22.68,.022,-.9998,15.18),w=51.05,l=136.75;
       const r=masonryTile('mosse-concrete'),upper=masonryTile('mosse-sandstone');
-      const solids=[ring(f,0,-72.58,41.2,123.04)];groundFootprints.set(b.id,solids);
+      // Distances below run south from the Library Mall end. The mapped
+      // footpaths follow both long galleries and cross the building at 64 m.
+      const solids=[];
+      groundFootprints.set(b.id,solids);
+      r.userData.metres=[3.1,1.65];upper.userData.metres=[4.5,2.2];
+      const sillStone=mat(0xb5ad99),wellGlass=mat(0x364e50,{roughness:.40});
+      const wallStone=window.CampusMaterials.masonry(T,'stone');
+      wallStone.userData.metres=[3.4,2.2];
+      // Keep the mortar and block relief, with the pale buff finish visible
+      // on the sheltered walls in the Park Street photographs.
+      wallStone.onBeforeCompile=shader=>{
+        shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',
+          '#include <map_fragment>\n diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.64,.60,.51),.72);');
+      };
+      function enclosed(u,start,end,width,top,finish){
+        const depth=end-start,center=-(start+end)/2,bottom=-4.0;
+        box(f,u,(bottom+top)/2,center,width,top-bottom,depth,finish);
+        solids.push({ring:ring(f,u,center,width,depth),holes:[]});
+      }
+      // Low halls sit inside the taller perimeter wings. The relief and
+      // transverse path follow the 2017 roof returns and the mapped court.
+      enclosed(0,12.95,46.9,35.4,11.2,wallStone);
+      enclosed(0,70,125.8,35.4,11.4,wallStone);
+      for(const side of [-1,1]){
+        enclosed(side*14.95,46.9,61.1,5.5,6.80,wallStone);
+        enclosed(side*14.95,67.6,70,5.5,6.80,wallStone);
+      }
+      solids.push({ring:ring(f,0,-12.09,40.96,2.05),holes:[]});
+      // Recessed door banks face the gallery. Use real reveals and returns
+      // so the stone jambs read from both ends of the colonnade.
+      function gradePoint(u,station){
+        const [x,,z]=pt(f,u,0,-station);
+        return [x,heightAt(x,z)+.10,z];
+      }
+      // The paving and the walking surface share each triangle. In particular
+      // the door sills follow local grade along the sloping east elevation.
+      function paveGallery(a,b,c){
+        quad(concrete,[a,c,b]);
+        const dx=b[0]-a[0],dz=b[2]-a[2],ex=c[0]-a[0],ez=c[2]-a[2],det=dx*ez-ex*dz;
+        const sy=((b[1]-a[1])*ez-(c[1]-a[1])*dz)/det;
+        const sz=(dx*(c[1]-a[1])-ex*(b[1]-a[1]))/det;
+        walkable.push({ring:[a,b,c].map(p=>[p[0],p[2]]),y:(x,z)=>a[1]+sy*(x-a[0])+sz*(z-a[2]),priority:.8});
+      }
+      for(const side of [-1,1]){
+        for(let v=12;v<126;v+=2){
+          const a=gradePoint(side*17.64,v),b=gradePoint(side*21.1,v);
+          const c=gradePoint(side*21.1,v+2),d=gradePoint(side*17.64,v+2);
+          if(side===1){paveGallery(a,b,c);paveGallery(a,c,d);}
+          else{paveGallery(a,c,b);paveGallery(a,d,c);}
+        }
+        for(const station of [32.6,75.0,119.2]){
+          const wall=faceAt(f,side*17.70,gradePoint(side*18.12,station)[1]-f.y,-station,side===1?1:3);
+          box(wall,0,1.48,.13,4.02,2.96,.27,shade);
+          entryDoors(wall,0,.025,.28,3.48,2.46,4);
+          box(wall,0,2.92,.31,4.35,.19,.66,sillStone);
+        }
+      }
+      // Along Park Street the inclined stone apron has inset roof lights.
+      // Its capped ends meet the sidewalk; the gallery runs behind it.
+      const bank=faceAt(f,w/2,0,0,1);
+      const toe=-.50,head=-4.72;
+      const bankY=d=>.18+(d-toe)/(head-toe)*2.75;
+      function incline(u0,u1,d0,d1,m,lift=0){
+        quad(m,[[u0,d0],[u1,d0],[u1,d1],[u0,d1]].map(([u,d])=>pt(bank,u,bankY(d)+lift,d)),
+          [[0,0],[(u1-u0)/4.5,0],[(u1-u0)/4.5,(d0-d1)/2.2],[0,(d0-d1)/2.2]]);
+      }
+      const bankStart=14,bankEnd=43;
+      incline(bankStart,bankEnd,toe,head,upper);
+      for(const u of [bankStart,bankEnd])quad(sillStone,[pt(bank,u,-1,toe),pt(bank,u,bankY(toe),toe),pt(bank,u,bankY(head),head),pt(bank,u,-1,head)]);
+      const bankSpan=bankEnd-bankStart,bankMid=(bankStart+bankEnd)/2;
+      box(bank,bankMid,(bankY(head)-1)/2,head,bankSpan,bankY(head)+1,.12,sillStone);
+      box(bank,bankMid,-.41,toe,bankSpan,1.18,.12,sillStone);
+      solids.push({ring:ring(bank,bankMid,(toe+head)/2,bankSpan,toe-head),holes:[]});
+      for(const d of [-1.86,-4.18])for(let u=bankStart+.95;u<bankEnd-1.25;u+=2.10){
+        incline(u,u+1.57,d+.31,d-.31,lt,.035);
+        incline(u+.085,u+1.485,d+.245,d-.245,wellGlass,.065);
+      }
       const inner=faceAt(f,0,0,-11.05);
       box(inner,0,2.72,-1.04,40.96,10.2,2.05,shade);
       for(let j=0;j<8;j++){const u=-17.45+j*5.0;
@@ -113,6 +189,7 @@
         for(const off of [-1.05,0,1.05])box(inner,u+off,4.31,.16,.07,2.93,.10,metal);
         box(inner,u,4.88,.17,4.35,.084,.11,metal);
       }
+      entryDoors(inner,-17.04,2.915,.24,3.86,2.60,4);
       // The sloped limestone banks emerge under the suspended university facade.
       // The inner flight begins behind the level public stair platform.
       for(const [u,span] of [[-22.74,5.80],[-5.36,17.76],[12.9,18.76],[23.96,3.35]]){
@@ -152,11 +229,28 @@
         for(let k=0;k<=n;k++){
           const u=-span/2+k*bay;
           box(a,u,7.65,-.07,.55,15.35,.73,concrete);
-          if(!isLong||k%2===0)solids.push(ring(a,u,-.07,.48,.60));
+          solids.push({ring:ring(a,u,-.07,.55,.73),holes:[]});
         }
         for(let i=0;i<n;i++){
           const u=-span/2+(i+.5)*bay,isVoid=isLong&&(i===7||i===8);
-          if(!isVoid){
+          // At the cut-through the bay is deeply recessed, with exposed
+          // transverse walls and a soffit over the walking level.
+          const parkRecess=orientation===1&&i>=1&&i<=3;
+          if(parkRecess){
+            // Park Street photograph: the screened wall turns back above the
+            // angled light wells, leaving a deep coffered recess at the corner.
+            const back=faceAt(a,u,0,-4.60);
+            box(back,0,10.58,-.12,bay,7.38,.26,shade);
+            panel(back,0,10.65,.054,bay-.46,6.64,sky);
+            for(let k=0;k<10;k++)box(back,-bay/2+.5+k*(bay-1)/9,10.65,.23,.094,6.65,.35,bronze);
+            if(i===1||i===3)box(a,u+(i===1?-1:1)*(bay/2-.23),10.60,-2.73,.46,7.45,4.21,wallStone);
+          }else if(isVoid){
+            const inset=4.8;
+            box(a,u,10.57,-inset,bay,7.52,.40,r);
+            casement(a,u,10.61,-inset+.22,bay-1.05,5.84,4,2,bronze);
+            for(const offset of [-1,1])if((i===7&&offset<0)||(i===8&&offset>0))
+              box(a,u+offset*(bay/2-.19),10.57,-(inset+1)/2,.38,7.52,inset-.72,r);
+          }else{
             const h=7.26,cy=10.65;
             // Historic screened bays are visually solid except through the narrow
             // intervals between metal blades (no exterior glazing at grade).
@@ -170,6 +264,7 @@
         }
         panel(a,0,16.05,-.38,span,2.73,r,span/3.1,1.68);
         box(a,0,16.13,-.93,span,2.75,.86,concrete);
+        box(a,0,17.73,-1.45,span,.69,.35,shade);
         panel(a,0,19.84,-.36,span,3.74,upper,span/4.5,1.69);
         box(a,0,19.81,-1.06,span,3.72,1.20,sandstone);
         box(a,0,21.76,-.49,span+.26,.17,.63,lt);
@@ -179,9 +274,21 @@
         for(let k=0;k<=cofferCount;k++)box(a,-span/2+k*spacing,6.72,-(dep+.30)/2,.095,.23,dep-.30,concrete);
         for(let d=.35;d<dep;d+=1.12)box(a,0,6.72,-d,span,.23,.095,concrete);
       }
-      // Four strips frame the surveyed internal court and keep its roof opening.
-      slab(f,0,21.62,-23.55,w,47.1,slate);slab(f,0,21.62,-98.6,w,76.30,slate);
-      for(const u of [-18.92,18.92])slab(f,u,21.62,-53.70,13.20,13.3,slate);
+      // Continuous upper wings enclose lower halls and the open court.
+      // End faces, courtyard walls and undersides use the same section edges.
+      for(const u of [-18.92,18.92]){
+        const width=w-2*18.92,side=Math.sign(u);
+        const inside=faceAt(f,side*(18.92-width/2),0,-l/2,side===1?3:1);
+        panel(inside,0,14.20,0,l,14.84,wallStone);
+        slab(f,u,21.62,-l/2,width,l,slate);
+        slab(f,u,6.78,-l/2,width,l,shade);
+      }
+      const middle=4*18.92-w;
+      for(const [start,end] of [[0,12],[38.7,46.9],[125.8,l]]){
+        const center=-(start+end)/2,depth=end-start;
+        box(f,0,14.24,center,middle,14.76,depth,upper);
+        slab(f,0,21.64,center,middle,depth,slate);
+      }
       for(const u of [-17.4,17.4])for(let i=0;i<6;i++){
         const d=-10-i*22.3;box(f,u,22.10,d,7.85,.91,13.20,metal);
         box(f,u,22.94,d,6.24,.99,11.47,slate);
