@@ -6,7 +6,7 @@
   window.buildFacultyExteriors=function(T,scene,data,heightAt,surface){
     const handled=new Set(),group=new T.Group(),materials=new Map(),colors=new Map();
     handled.groundFootprints=new Map();
-    group.name='Lakeshore and business school architecture';group.userData.flightObstacle=true;scene.add(group);
+    group.name='Lakeshore and business school architecture';scene.add(group);
     let batches;
     const buff=0xd0b99a,cream=0xddcfb6,limestone=0xe3d7b5,concrete=0xcac5b6,shaded=0x9f9b8c,
       dark=0x363d3c,frameMetal=0x6b6c60,glass=0x5c6a6a,slate=0x747f79,clay=0xa76557,red=0xad6650;

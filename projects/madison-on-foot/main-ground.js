@@ -177,7 +177,7 @@
     }
     for(const [kind,values] of Object.entries(positions)){
       if(!values.length)continue;const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(values,3));geometry.computeVertexNormals();geometry.computeBoundingSphere();
-      const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({color:colors[kind],roughness:kind==='rail'?.77:.94,metalness:kind==='rail'?.24:0,side:T.DoubleSide}));mesh.name='Madison bridges '+kind;mesh.receiveShadow=true;mesh.userData.flightObstacle=true;scene.add(mesh);
+      const mesh=new T.Mesh(geometry,new T.MeshStandardMaterial({color:colors[kind],roughness:kind==='rail'?.77:.94,metalness:kind==='rail'?.24:0,side:T.DoubleSide}));mesh.name='Madison bridges '+kind;mesh.receiveShadow=true;scene.add(mesh);
     }
     return (x,z,ground,previous)=>{
       if(previous===-Infinity)return ground;

@@ -5,7 +5,7 @@
   'use strict';
   window.buildLibraryMall=function(T,scene,data,heightAt){
     const handled=new Set(), groundFootprints=new Map(),walkable=[];
-    const group=new T.Group();group.name='State Street and Library Mall';group.userData.flightObstacle=true;scene.add(group);
+    const group=new T.Group();group.name='State Street and Library Mall';scene.add(group);
     window.libraryMallOutdoor={groundFootprints,walkable,obstacles:[]};
     const batches=new Map(),materials=new Map();
     const mat=(color,properties={})=>new T.MeshStandardMaterial({color,roughness:.88,side:T.DoubleSide,...properties});

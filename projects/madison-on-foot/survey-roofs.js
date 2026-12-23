@@ -142,7 +142,7 @@
           }
         }
       }
-      const root=new T.Group();root.name='Surveyed campus roofs';root.userData.flightObstacle=true;root.userData.buildingCount=selected.size;
+      const root=new T.Group();root.name='Surveyed campus roofs';root.userData.buildingCount=selected.size;
       for(const [key,chunk] of groups){
         if(!chunk.p.length)continue;
         const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(chunk.p,3));

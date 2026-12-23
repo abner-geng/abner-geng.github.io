@@ -4,7 +4,7 @@
   'use strict';
   window.createFocalWalls=function(T,scene,heightAt){
     const ids={research:'w56997837',energy:'w193490363',smith:'w38953056'},groups=new Map(),mats=new Map(),colors=new Map();
-    const root=new T.Group();root.name='Engineering and agricultural building facades';root.userData.flightObstacle=true;
+    const root=new T.Group();root.name='Engineering and agricultural building facades';
     const pale=0xd9cdb1,concrete=0xc2bba3,metal=0x8e9795,dark=0x4b504c,glass=0x566b6d,
       wood=0xe3dec8,redtile='clay-tile',brick=0xc4ab7e,pebble=0xa99c83;
     let current='';

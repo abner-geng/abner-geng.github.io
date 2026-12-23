@@ -23,7 +23,7 @@
   window.buildVilasFrontage=function(T,scene){
     const facade=new T.Group();
     facade.name='Vilas Hall · University and Park elevations';
-    facade.userData.flightObstacle=true;
+
     const colors={aggregate:0xb6a489,head:0xb5a88e,coping:0x827366,
       reveal:0x776957,frame:0xd0d1c9,frameDark:0x444b4b,glass:0x25404a,
       upperGlass:0x28363b,lobbyGlass:0x3a4542,seal:0x524a40,handle:0xadada2};

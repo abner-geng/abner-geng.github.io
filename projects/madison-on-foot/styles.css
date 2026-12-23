@@ -21,9 +21,6 @@ dialog{width:min(470px,calc(100vw - 30px));border:1px solid #c5cbb9;border-radiu
 .radar-credit{pointer-events:auto;text-decoration:none;padding:1px 4px;border-radius:3px;font:10px/1.3 -apple-system,sans-serif;color:#fffef4;background:#1a2d24b8}
 @media(max-width:600px){.radar-hud{top:12px;right:max(12px,env(safe-area-inset-right));width:clamp(96px,28vw,120px)}}
 
-.flight-pad{display:none}
-#field.flying .route-card{display:none}
-@media(pointer:coarse){#field.flying .flight-pad{position:absolute;right:18px;bottom:max(66px,env(safe-area-inset-bottom));display:flex;gap:7px}.flight-pad button{padding:10px 15px;min-height:44px;background:#273c32d9;color:#fffbea;border:1px solid #ffffff9c;border-radius:18px;touch-action:none;user-select:none}.flight-pad button:active{background:#557561}}
 
 #field.off-route .destination,#field.off-route .route-bottom{display:none}
 .place-search{margin-top:17px}.place-search label{display:block;margin-bottom:6px;font-weight:600}
@@ -35,3 +32,12 @@ dialog{width:min(470px,calc(100vw - 30px));border:1px solid #c5cbb9;border-radiu
 .map-frame{position:relative}.map-tools{position:absolute;top:8px;right:8px;display:flex;gap:3px}.map-tools button{background:var(--cream);border:1px solid var(--line);border-radius:6px;min-width:34px;height:34px;font-size:16px}.map-tools button:last-child{font-size:13px;padding:0 8px}#bigmap{touch-action:none;cursor:grab}#bigmap:active{cursor:grabbing}.place-pin{display:inline-block;width:8px;height:8px;border:1.25px solid #805e43;border-radius:50%;background:#fff9e2}.place-pin.seen{background:#507556}.swatch{border-bottom-style:solid}.map-actions{margin-top:8px;flex-wrap:wrap}.map-actions .primary{background:#315742;color:white}#nav-status{color:#88472e;font-size:14px;margin:8px 0 0}.legend [hidden],.map-actions [hidden]{display:none}
 
 .map-frame>.radar-credit{position:absolute;right:5px;bottom:4px}.radar-credit:hover,.radar-credit:focus-visible{text-decoration:underline}
+
+#jump { display:none }
+@media(pointer:coarse) {
+  #jump {
+    display:block; position:absolute; right:20px; bottom:calc(68px + env(safe-area-inset-bottom));
+    background:#273c32e6; color:#fffbea; border:1px solid #ffffff9c; border-radius:24px;
+    min-height:48px; padding:0 20px; font-weight:600; touch-action:manipulation;
+  }
+}

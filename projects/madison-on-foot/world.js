@@ -108,7 +108,6 @@
     // Alpha-tested leaves and ground masks must be ready for the static shadow pass.
     const loader=THREE.DefaultLoadingManager,previous=loader.onLoad;
     loader.onLoad=()=>{previous?.();renderer.shadowMap.needsUpdate=true;window.dispatchEvent(new Event('resize'));};
-    const flight=window.createFlightSurface(THREE,renderer,scene,main.bounds,ground.walkHeightAt,blocked);
     function render(){
       const {x,z}=camera.position;
       const elevation=ground.terrainHeight(x,z);
@@ -126,6 +125,6 @@
       }
       walls.update(camera);forest.update(camera);ground.update?.(camera);scene.userData.updateLawn?.(camera);renderer.render(scene,camera);
     }
-    return {camera,renderer,scene,surface,heightAt:ground.walkHeightAt,blocked,flight,render};
+    return {camera,renderer,scene,surface,heightAt:ground.walkHeightAt,blocked,render};
   };
 })();

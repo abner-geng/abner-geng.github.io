@@ -4,7 +4,7 @@
   'use strict';
   window.buildMainCampusBuildings=function(T,scene,expansion,heightAt,roofs,walls,focal,ground,surface){
     const handled=new Set(),groundFootprints=new Map(),tiles=new Map(),colors=new Map();
-    const group=new T.Group();group.name='Main campus architecture';group.userData.flightObstacle=true;scene.add(group);
+    const group=new T.Group();group.name='Main campus architecture';scene.add(group);
     const atlas=new T.TextureLoader().load('assets/main-campus/exterior-atlas.webp',()=>window.dispatchEvent(new Event('resize')));
     atlas.colorSpace=T.SRGBColorSpace;atlas.anisotropy=8;
     const material=new T.MeshStandardMaterial({map:atlas,vertexColors:true,side:T.DoubleSide,roughness:.86});
