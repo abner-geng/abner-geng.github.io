@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Résumé of Yuanzhe Geng, computer science student at the University of Wisconsin–Madison.">
+  <title>Yuanzhe Geng · Résumé</title>
+  <style>
+    :root { color-scheme: light; --ink: #232b31; --muted: #515b62; --accent: #183c3e; --line: #bbc9c8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #f7faf9; font: 17px/1.55 Georgia, "Times New Roman", serif; }
+    a { color: var(--accent); text-underline-offset: .17em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .topbar { max-width: 54rem; margin: 0 auto; padding: 1.5rem 1.75rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; font: 500 .9rem/1.4 system-ui, sans-serif; }
+    .download { background: var(--accent); border-radius: .25rem; padding: .65rem 1rem; color: white; text-decoration: none; white-space: nowrap; }
+    .download:hover { background: #295b5d; }
+    main { max-width: 54rem; margin: 0 auto 3rem; padding: 2.75rem 3rem; background: white; border: 1px solid #e0e8e5; }
+    header { margin-bottom: 2.25rem; text-align: center; }
+    h1 { font-size: clamp(2.1rem, 6vw, 3rem); line-height: 1.15; margin: 0 0 .3rem; }
+    header p { margin: .25rem 0; color: var(--muted); }
+    .subtitle { font-style: italic; font-size: 1.2rem; }
+    .contact { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1rem; font-size: .9rem; }
+    section + section { margin-top: 1.6rem; }
+    h2 { font-size: 1.15rem; font-variant: small-caps; letter-spacing: .055em; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: .2rem; margin: 0 0 .65rem; }
+    article + article { margin-top: .85rem; }
+    .entry-head { display: flex; justify-content: space-between; gap: .25rem 1rem; align-items: baseline; flex-wrap: wrap; }
+    h3 { font-size: 1rem; line-height: 1.45; margin: 0; }
+    .date { color: var(--muted); font-size: .88rem; font-style: italic; }
+    .links { font: .86rem/1.4 system-ui, sans-serif; display: flex; gap: 1rem; flex-wrap: wrap; }
+    p { margin: .1rem 0; }
+    ul { margin: .25rem 0 0; padding-left: 1.2rem; }
+    li + li { margin-top: .14rem; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; margin: 0; }
+    dt { font-weight: bold; }
+    dd { margin: 0; }
+    @media (max-width: 600px) {
+      body { font-size: 16px; background: white; }
+      .topbar { padding: 1rem 1.15rem; }
+      main { padding: 1.6rem 1.15rem 2rem; border: 0; margin-bottom: 0; }
+      header { margin-bottom: 1.65rem; }
+      .entry-head { display: block; }
+      .date, .links { display: block; margin: .1rem 0; }
+      .links a + a { margin-left: .7rem; }
+      dl { grid-template-columns: 1fr; gap: 0; }
+      dd + dt { margin-top: .45rem; }
+    }
+    @media print {
+      body { background: white; font-size: 11pt; }
+      .topbar { display: none; }
+      main { margin: 0; padding: 0; border: 0; max-width: none; }
+      article { break-inside: avoid; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar" aria-label="Page navigation">
+    <a href="/">Home</a>
+    <a class="download" href="Yuanzhe_Geng_Resume.pdf" download>Download PDF</a>
+  </nav>
+  <main>
+    <header>
+      <h1>Yuanzhe Geng</h1>
+      <p class="subtitle">Résumé</p>
+      <p class="contact">
+        <a href="tel:+12069283353">+1 206-928-3353</a>
+        <a href="mailto:abnergeng@gmail.com">abnergeng@gmail.com</a>
+        <a href="https://abnergeng.com/resume/">abnergeng.com/resume</a>
+      </p>
+    </header>
+
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      <article>
+        <div class="entry-head">
+          <h3>University of Wisconsin–Madison</h3>
+          <span class="date">Sep 2025 – May 2027 (expected)</span>
+        </div>
+        <p>B.S. in Computer Science, UW–Madison GPA 3.74/4.00</p>
+      </article>
+      <article>
+        <h3>Prior College Coursework</h3>
+        <p>Shoreline Community College and Marquette University, combined transfer GPA 3.99/4.00</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <article>
+        <div class="entry-head">
+          <h3>Madison on Foot</h3>
+          <div class="links">
+            <a href="https://www.youtube.com/watch?v=h3yyiVFI_0k">YouTube demo</a>
+            <a href="/projects/madison-on-foot/">Interactive map</a>
+          </div>
+        </div>
+        <ul>
+          <li>Developed a 3D campus map inspired by a shortest-path project in CS 400, using Dijkstra’s algorithm to guide users from their position on the map to the entrance of a selected building.</li>
+          <li>Combined LiDAR terrain data with mapped streets and footpaths in Python to keep sidewalks, slopes, and stairways connected in 3D.</li>
+          <li>Modeled Morgridge Hall and Chamberlin Hall from reference images, recreating distinctive rooflines, entrances, and window patterns as visual cues for navigation.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Street View House Number Recognition</h3>
+        <ul>
+          <li>Implemented a LeNet convolutional network in PyTorch to classify 32×32 color images of street-view digits into ten classes.</li>
+          <li>Traced tensor shapes through the forward pass to check that each image’s 400 pooled features matched the input size of the first fully connected layer.</li>
+          <li>Compared accuracy on the SVHN test split with and without random rotations during training, holding the learning rate, batch size, and ten-epoch training schedule fixed.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>GradCompass</h3>
+        <ul>
+          <li>Collected and analyzed interview data; translated findings into journey maps, storyboards, and low-fidelity prototypes for graduate-program comparison.</li>
+          <li>Developed an interactive Figma prototype using preset program data and designed a two-task usability test plan.</li>
+          <li>Participated in and recorded user testing; revised the prototype to address the low visibility of school comparison and requirement-check controls.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section aria-labelledby="leadership">
+      <h2 id="leadership">Leadership &amp; Service</h2>
+      <article>
+        <div class="entry-head">
+          <h3>Small Group Leader, Church Ministry</h3>
+          <span class="date">Oct 2024 – Jun 2025</span>
+        </div>
+        <p>Facilitated discussions for about eight international college students every other Friday.</p>
+      </article>
+      <article>
+        <div class="entry-head">
+          <h3>Rural English Teaching Volunteer, Guizhou, China</h3>
+          <span class="date">Jun 2023</span>
+        </div>
+        <p>Co-taught English vocabulary to elementary students using illustrated slides and team quizzes.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills">Skills &amp; Coursework</h2>
+      <dl>
+        <dt>Languages</dt><dd>Java, Python, JavaScript, C</dd>
+        <dt>Tools &amp; Frameworks</dt><dd>Git, Three.js, PyTorch, Figma</dd>
+        <dt>AI-assisted development</dt><dd>OpenAI Codex</dd>
+        <dt>Coursework</dt><dd>Data Structures, Algorithms, Machine Organization, Artificial Intelligence</dd>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
